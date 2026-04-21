@@ -1,8 +1,11 @@
 package com.sheik.User_Management.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.sheik.User_Management.DTO.UserDTO;
@@ -18,9 +21,6 @@ public class UserService {
 		this.userRepository=userRepository;
 	}
 	
-	
-	
-	
 	//entity -> DTO
 	public UserDTO mapToDTO(User user) {
 	 
@@ -30,7 +30,8 @@ public class UserService {
 		dto.setEmail(user.getEmail());
 		return dto;
 	}
-	 
+	
+	//DTO -> Entity
 	public User mapToEntity(UserDTO userDTO) {
 		 
 		User user =new User();
@@ -41,9 +42,6 @@ public class UserService {
 		return user;
 	}
 	
-	
-	
-	
 	//create user
 	public UserDTO createUser(UserDTO userDTO) {
 		User  user = mapToEntity(userDTO);
@@ -51,15 +49,22 @@ public class UserService {
 	}
 	
 	
-	//get all users
-	public List<UserDTO> getAllUsers(){
-		return userRepository.findAll()
+	public Page<UserDTO> getUsers(int page, int size, String sortBy) {
+	    Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+
+	    return userRepository.findAll(pageable)
+	            .map(this::mapToDTO);
+	}
+	
+	
+	
+	//searchAPI
+	public List<UserDTO> seachUser(String userName){
+		return userRepository.findByUserNameContainingIgnoreCase (userName)
 				.stream()
 				.map(this::mapToDTO)
-				.collect(Collectors.toList());	
-		}
-	
-	//get user by Id
+				.toList();
+	}
 	
 	// ✅ Get User By ID
     public UserDTO getUserById(Long id) {
@@ -68,16 +73,10 @@ public class UserService {
         return mapToDTO(user);
     }
 
-
-	
-	
 	//delete User by Id
-	
     public void deleteUser(Long id) {
     	userRepository.deleteById(id);
     }
-
-
 
 	public UserDTO updateUser(Long id, User updatedUser) {
 		

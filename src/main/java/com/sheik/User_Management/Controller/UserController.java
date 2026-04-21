@@ -1,7 +1,9 @@
 package com.sheik.User_Management.Controller;
 
+
 import java.util.List;
 
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sheik.User_Management.DTO.UserDTO;
@@ -33,9 +36,15 @@ public class UserController {
     }
 
     // ✅ Get All Users
+//    @GetMapping
+//    public List<UserDTO> getAllUsers() {
+//        return userService.getAllUsers();
+//    }
     @GetMapping
-    public List<UserDTO> getAllUsers() {
-        return userService.getAllUsers();
+    public Page<UserDTO> getUsers(@RequestParam(defaultValue = "0") int page,
+    		@RequestParam(defaultValue = "5")int size,
+    		@RequestParam(defaultValue = "id") String sortBy){
+    	return userService.getUsers(page,size,sortBy);
     }
 
     // ✅ Get User By ID
@@ -57,4 +66,12 @@ public class UserController {
         userService.deleteUser(id);
         return "User deleted successfully";
     }
+    
+    //searchAPI
+    @GetMapping("/search")
+    public List<UserDTO> searchDTO(@RequestParam String userName){
+    	return userService.seachUser(userName);
+    }
+    
+    
 }
