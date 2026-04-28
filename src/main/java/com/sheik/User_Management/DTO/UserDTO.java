@@ -11,6 +11,8 @@ public class UserDTO {
 	
 	@NotBlank(message="Invalid email")
 	private String email;
+	
+	private String password;
 
 	public Long getUserId() {
 		return userId;
@@ -22,6 +24,14 @@ public class UserDTO {
 
 	public String getUserName() {
 		return userName;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
 	}
 
 	public void setUserName(String userName) {
