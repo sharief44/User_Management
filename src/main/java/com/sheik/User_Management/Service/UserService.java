@@ -42,13 +42,13 @@ public class UserService {
 		return user;
 	}
 	
-	//create user
-	public UserDTO createUser(UserDTO userDTO) {
-		User  user = mapToEntity(userDTO);
-	return mapToDTO(userRepository.save(user));
-	}
+//	//create user
+//	public UserDTO createUser(UserDTO userDTO) {
+//		User  user = mapToEntity(userDTO);
+//	return mapToDTO(userRepository.save(user));
+//	}
 	
-	
+	//get all users by pagination
 	public Page<UserDTO> getUsers(int page, int size, String sortBy) {
 	    Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
 
@@ -78,6 +78,7 @@ public class UserService {
     	userRepository.deleteById(id);
     }
 
+    //update user
 	public UserDTO updateUser(Long id, User updatedUser) {
 		
          User existing = userRepository.findById(id).orElseThrow(()-> new RuntimeException("user not found"));
