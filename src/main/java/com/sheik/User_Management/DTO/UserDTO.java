@@ -1,5 +1,6 @@
 package com.sheik.User_Management.DTO;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class UserDTO {
@@ -9,7 +10,8 @@ public class UserDTO {
 	@NotBlank(message="name cannot be empty")
 	private String userName;
 	
-	@NotBlank(message="Invalid email")
+	@Email(message = "Invalid email format")
+	@NotBlank(message = "Email cannot be empty")
 	private String email;
 	
 	private String password;

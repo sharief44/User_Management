@@ -7,7 +7,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,18 +23,12 @@ public class UserController {
 
     private final UserService userService;
 
-    // ✅ Constructor Injection
+    //constructor Injection
     public UserController(UserService userService) {
         this.userService = userService;
     }
 
-    // ✅ Create User
-    @PostMapping
-    public UserDTO createUser(@RequestBody UserDTO userDTO) {
-        return userService.createUser(userDTO);
-    }
-
-    // ✅ Get All Users
+       //Get All Users
 //    @GetMapping
 //    public List<UserDTO> getAllUsers() {
 //        return userService.getAllUsers();
@@ -47,7 +40,7 @@ public class UserController {
     	return userService.getUsers(page,size,sortBy);
     }
 
-    // ✅ Get User By ID
+    //get User By ID
     @GetMapping("/{id}")
     public UserDTO getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
