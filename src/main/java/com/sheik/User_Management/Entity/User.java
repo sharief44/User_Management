@@ -1,5 +1,6 @@
 package com.sheik.User_Management.Entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,20 +18,32 @@ public class User {
 	private String email;
 	private String password;
 	
+	@Column(nullable = false)
+	private String role; // USER or ADMIN
+	
 	public User() {
 	}
 	
-	public User(Long userId, String userName, String email,String password) {
+	public User(Long userId, String userName, String email,String password,String role) {
 		super();
 		this.userId = userId;
 		this.userName = userName;
 		this.email = email;
 		this.password=password;
+		this.role=role;
 	}
 	public Long getUserId() {
 		return userId;
 	}
 
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
+	}
 
 	public String getPassword() {
 		return password;

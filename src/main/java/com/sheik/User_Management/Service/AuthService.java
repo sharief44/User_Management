@@ -30,7 +30,7 @@ public class AuthService {
 		user.setUserName(request.getName());
 		user.setEmail(request.getEmail());
 		user.setPassword(passwordEncoder.encode(request.getPassword()));
-		
+		user.setRole("USER");
 		repo.save(user);
 		
 		String token= jwtUtil.generateToken(user.getEmail());
